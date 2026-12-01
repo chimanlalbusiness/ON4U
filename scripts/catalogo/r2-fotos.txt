@@ -1509,6 +1509,7 @@
 8x216aa
 8x219aa
 8x231aa
+90-xb1000km001s0
 90-xb4000ba00060
 900717
 90ar00m2-m00030
@@ -5772,6 +5773,7 @@ hdtb540ek3ca
 hepb0520
 hh01128
 hhgs300
+hikcentralpvs
 hikds-u102
 hikds-ul2
 hikds-ul4
