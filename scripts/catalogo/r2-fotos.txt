@@ -574,6 +574,7 @@
 27m2n3201a00
 27m2n850000
 280001
+280014
 280017
 280027
 280115
@@ -592,6 +593,7 @@
 280616
 280617
 280618
+280620
 280801
 280807
 280830
@@ -864,6 +866,7 @@
 51f2h00
 51mf1705aa001
 51mf8465aa000
+52017
 525301-001
 52d0z00
 52d2h0e
@@ -1912,6 +1915,7 @@ aoccu34v5cwbk
 aocpd49
 aocq24v4ea
 aocq25g4sr
+aocq27b3cf2
 aocq27e4u
 aocq27g42ze
 aocq27g4xn
@@ -5490,6 +5494,7 @@ fel4653601
 fel4656301
 fel4657401
 fel4680101
+fel4691001
 fel4698001
 fel4701001
 fel4811801
@@ -7075,6 +7080,7 @@ lg49xf3e-b
 lg50ut91006la
 lg55am960h0ld
 lg55qned86t6a
+lg55tr3dq-b
 lg55ut91006la
 lg55vl5pj-a
 lg55vsh7j-h
@@ -7485,6 +7491,7 @@ ms106lp
 ms108
 ms108g
 ms108gp
+ms108gs
 ms110cmp
 ms110p
 ms130-24-hw
@@ -7885,6 +7892,7 @@ poe-24-24w-5p
 poe-48-24w-g-eu
 poe-50-60w
 poe260s
+poe380s
 poh-1620
 poi-2001
 poi-2012
@@ -8759,6 +8767,7 @@ tl-d400s
 tl-d800c
 tl-d800s
 tl-fc111a-20
+tl-mr100
 tl-mr3020
 tl-mr6500v
 tl-pa4010pkit
@@ -9597,6 +9606,7 @@ vpl-fhz75l
 vpl-fhz801
 vpl-fhz80b1
 vpl-fhz851
+vpl-fhz85b
 vpl-fhz85b1
 vpl-fhz91
 vpl-fhz91b
@@ -9609,6 +9619,7 @@ vpl-vw570ps4w
 vpl-vw570w
 vpl-vw760es
 vpl-vw870es
+vpl-xw5000b
 vpl-xw5000b1
 vpl-xw6100b
 vpl-xw7000b
