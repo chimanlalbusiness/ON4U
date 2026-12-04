@@ -417,6 +417,7 @@
 24b5588
 24b5589
 24b5590
+24b5700
 24b5701
 24b5702
 24b5703
@@ -877,6 +878,7 @@
 53b2x00
 5412810321339
 54g0h00
+54g0p00
 54g0w00
 55b0za0
 55b2h0e
@@ -1391,6 +1393,7 @@
 75dm66d
 75hfl6214u12
 75m0w00
+75m0zk0
 75m0zv0
 75m2hk0
 75m2hy0
@@ -1408,6 +1411,7 @@
 767210
 767211
 7680gsr-2usb-1-r
+769124
 769216
 769224
 769226
@@ -1446,6 +1450,7 @@
 78c20c0
 78c20m0
 78c2uce
+78c2uke
 78c2ume
 78c2uye
 78c2xc0
@@ -3579,6 +3584,7 @@ dellkb740-gy-r-p
 dellkb813-bk
 dellkc5fc
 dellkm5221wbkb-por
+dellkm555-blk-po
 dellkm7120w-gy-por
 dellmkjph
 dellms3320w-blk
@@ -4432,6 +4438,7 @@ ec1323
 ec1324
 ec1325
 ec1330
+ec1331
 ec1332
 ec1333
 ec1334
@@ -4506,6 +4513,7 @@ ec1902
 ec1906
 ec1907
 ec1910
+ec1912
 ec1913
 ec1914
 ec1915
@@ -4626,6 +4634,7 @@ epsc11ck62402
 epsc11ck63403
 epsc11ck64402
 epsc11ck65403
+epsc11ck66403
 epsc11ck67403
 epsc11ck75401
 epsc11ck76401
@@ -4889,6 +4898,7 @@ epsc13t58c440
 epsc13t619300
 epsc13t664140
 epsc13t664240
+epsc13t664340
 epsc13t664440
 epsc13t671100
 epsc13t671300
@@ -5355,6 +5365,7 @@ ew3528
 ew3550
 ew3552
 ew3562
+ew3563
 ew3564
 ew3565
 ew3567
@@ -5391,8 +5402,10 @@ ew39878
 ew3992
 ew3995
 ew3997
+ew4029
 ew5600
 ew5601
+ew5606
 ew5611
 ew5612
 ew5613
@@ -7264,12 +7277,14 @@ lh55vmcebgbxen
 lh55vmcrbgbxen
 lh65qhcebgcxen
 lh65qmcebgcxen
+lh65wafwlgcxen
 lh75omaebgbxen
 lh75qbcebgcxen
 lh75qhcebgcxen
 lh75qmcebgcxen
 lh75wafwlgcxen
 lh85qbcebgcxen
+lh85qmcebgcxen
 lh86wafwlgcxen
 lh98bedhlguxen
 lh98qhcebgcxen
@@ -7708,6 +7723,7 @@ napowm254t
 napowm260f
 napowm260t
 napowm400f
+napowm400fmw
 napowm400t
 napowm4060f
 napowm410t
@@ -8429,6 +8445,7 @@ sog-btgps2
 sog-btgps3
 sog-btgx11
 sog-btgx12
+sog-conv1
 sog-conv2
 sog-desk300
 sog-desk600l
@@ -8472,6 +8489,7 @@ spc2325n
 spc2326n
 spc4584n
 spc4588n
+spc6503b
 spc7310bs
 spc7310ns
 spc7608n
@@ -9861,6 +9879,7 @@ wpc-mda-b88-b
 wpc-mda-b88-bl
 wpc-mda-b88-gr
 wpc-mdp-882-6u-r15
+wpc-pan-6aup-24
 wpc-pan-bs24
 wpc-pan-bup24
 wpc-pat-6asf005b
