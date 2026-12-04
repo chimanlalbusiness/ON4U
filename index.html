@@ -58,7 +58,7 @@
     setTimeout(finish, MAX);
   })();
   </script>
-  <link rel="stylesheet" href="style.css?v=50" />
+  <link rel="stylesheet" href="style.css?v=51" />
   <link rel="stylesheet" href="scrolly_styles.css?v=6" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -2215,66 +2215,38 @@
     <!-- ═══════════════════════════════════════════════════════════
          SECTION 4b — COMO FUNCIONA (static, GEO-extractable <ol>)
     ═══════════════════════════════════════════════════════════ -->
-    <section id="como-funciona" class="pg2-section pg2-section--1" data-theme="dark" style="border-top-color:rgba(255,255,255,0.055);">
-      <div class="pg2-wrap">
+    <section id="como-funciona" class="pg2-section pg2-section--1 pz-sec" data-theme="dark" style="border-top-color:rgba(255,255,255,0.055);">
+      <div class="pz-run">
+      <div class="pg2-wrap pz-pin">
         <div class="pg2-shead pg2-reveal">
           <p class="pg2-eyebrow">Como funciona</p>
           <h2 class="pg2-h2">Do requisito à entrega, com um único interlocutor.</h2>
         </div>
         <p class="pg2-define pg2-reveal">A ON4U trabalha por pedido, sem catálogo fixo: cada requisito é validado antes de avançar e acompanhado por uma só pessoa até à entrega.</p>
-        <ol class="pg2-steps pg2-steps--row">
-          <li class="pg2-step"><h3>Requisito</h3><p>Recebemos o pedido com especificações, quantidades, destino e prazo.</p></li>
-          <li class="pg2-step"><h3>Validação</h3><p>Confirmamos viabilidade, condições e documentação necessária antes de avançar.</p></li>
-          <li class="pg2-step"><h3>Proposta</h3><p>Devolvemos enquadramento, prazos e etapas de execução.</p></li>
-          <li class="pg2-step"><h3>Execução</h3><p>Coordenamos a operação por marcos até à entrega.</p></li>
-        </ol>
-
-        <!-- ══════════════════════════════════════════════════════════════
-             COMO FUNCIONA — 3 LAYOUT VARIANTS to compare. Pick one, then
-             delete the other two <div class="vblock"> blocks + remove the CSS
-             rule "#como-funciona .pg2-steps--row{display:none}" to restore.
-             ══════════════════════════════════════════════════════════════ -->
-        <div class="vstack pg2-reveal">
-
-          <!-- ===== VARIANT pv-a : Rota (route line) ===== -->
-          <div class="vblock" data-variant="pv-a">
-            <div class="vlabel"><span class="vlabel-tag">Opção A</span><span class="vlabel-name">Rota</span><span class="vlabel-hint">o processo como um percurso</span></div>
-            <div class="pv-a">
-              <div class="pva-track">
-                <div class="pva-line" aria-hidden="true"></div>
-                <div class="pva-stop"><span class="pva-dot"></span><div class="pva-card"><span class="pva-k">01</span><h4>Requisito</h4><p>Recebemos o pedido com especificações, quantidades, destino e prazo.</p></div></div>
-                <div class="pva-stop"><span class="pva-dot"></span><div class="pva-card"><span class="pva-k">02</span><h4>Validação</h4><p>Confirmamos viabilidade, condições e documentação necessária antes de avançar.</p></div></div>
-                <div class="pva-stop"><span class="pva-dot"></span><div class="pva-card"><span class="pva-k">03</span><h4>Proposta</h4><p>Devolvemos enquadramento, prazos e etapas de execução.</p></div></div>
-                <div class="pva-stop"><span class="pva-dot"></span><div class="pva-card"><span class="pva-k">04</span><h4>Execução</h4><p>Coordenamos a operação por marcos até à entrega.</p></div></div>
-              </div>
+        <div class="pz pg2-reveal" data-pz>
+          <ol class="pz-steps">
+            <li class="pz-step"><span class="pz-n">01</span><div class="pz-txt"><h3>Requisito</h3><p>Recebemos o pedido com especificações, quantidades, destino e prazo.</p></div></li>
+            <li class="pz-step"><span class="pz-n">02</span><div class="pz-txt"><h3>Validação</h3><p>Confirmamos viabilidade, condições e documentação necessária antes de avançar.</p></div></li>
+            <li class="pz-step"><span class="pz-n">03</span><div class="pz-txt"><h3>Proposta</h3><p>Devolvemos enquadramento, prazos e etapas de execução.</p></div></li>
+            <li class="pz-step"><span class="pz-n">04</span><div class="pz-txt"><h3>Execução</h3><p>Coordenamos a operação por marcos até à entrega.</p></div></li>
+          </ol>
+          <div class="pz-win" aria-hidden="true">
+            <div class="pz-glow"></div>
+            <div class="pz-bar"><span class="pz-dots"><i></i><i></i><i></i></span><span class="pz-doc">Pedido</span><span class="pz-who"><span class="pz-av"><svg class="pz-four" viewBox="94 -9 46 62" fill="none" aria-hidden="true"><path d="M 129 0 L 103 24 L 129 24" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="129" cy="43" r="7" fill="currentColor"/></svg></span><span class="pz-who-t"><b>Interlocutor ON4U</b><small>O mesmo em todas as etapas</small></span></span></div>
+            <div class="pz-panels">
+                <div class="pz-panel"><div class="pz-ph"><span class="pz-ph-k"><b>01</b><span>Requisito</span></span><span class="pz-pill"><span>Recebido</span></span></div><ul class="pz-fields"><li style="--i:0;--w:0.86"><svg class="pz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 3.5h6v2.5H9zM9 10.5h6M9 14h6M9 17.5h3.5"/></svg><span class="pz-fl">Especificações</span><span class="pz-sk"><i></i></span></li><li style="--i:1;--w:0.42"><svg class="pz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M4.5 7.7 12 12l7.5-4.3M12 12v8.5"/></svg><span class="pz-fl">Quantidades</span><span class="pz-sk"><i></i></span></li><li style="--i:2;--w:0.64"><svg class="pz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="9.5" r="2.3"/></svg><span class="pz-fl">Destino</span><span class="pz-sk"><i></i></span></li><li style="--i:3;--w:0.5"><svg class="pz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span class="pz-fl">Prazo</span><span class="pz-sk"><i></i></span></li></ul></div>
+                <div class="pz-panel"><div class="pz-ph"><span class="pz-ph-k"><b>02</b><span>Validação</span></span><span class="pz-pill"><span>Em validação</span></span></div><ul class="pz-checks"><li style="--i:0;--w:0.7"><svg class="pz-ck" viewBox="0 0 24 24" fill="none"><circle class="pz-ck-base" cx="12" cy="12" r="10"/><circle class="pz-ck-ring" cx="12" cy="12" r="10"/><path class="pz-ck-tick" d="M7.6 12.3l3 3 5.9-6.3"/></svg><span class="pz-cl"><b>Viabilidade</b><span class="pz-sk"><i></i></span></span></li><li style="--i:1;--w:0.56"><svg class="pz-ck" viewBox="0 0 24 24" fill="none"><circle class="pz-ck-base" cx="12" cy="12" r="10"/><circle class="pz-ck-ring" cx="12" cy="12" r="10"/><path class="pz-ck-tick" d="M7.6 12.3l3 3 5.9-6.3"/></svg><span class="pz-cl"><b>Condições</b><span class="pz-sk"><i></i></span></span></li><li style="--i:2;--w:0.8"><svg class="pz-ck" viewBox="0 0 24 24" fill="none"><circle class="pz-ck-base" cx="12" cy="12" r="10"/><circle class="pz-ck-ring" cx="12" cy="12" r="10"/><path class="pz-ck-tick" d="M7.6 12.3l3 3 5.9-6.3"/></svg><span class="pz-cl"><b>Documentação</b><span class="pz-sk"><i></i></span></span></li></ul></div>
+                <div class="pz-panel"><div class="pz-ph"><span class="pz-ph-k"><b>03</b><span>Proposta</span></span><span class="pz-pill"><span>Proposta enviada</span></span></div><div class="pz-prop"><span class="pz-cap">Enquadramento</span><span class="pz-sk pz-sk--line" style="--i:0;--w:0.92"><i></i></span><span class="pz-sk pz-sk--line" style="--i:1;--w:0.68"><i></i></span><span class="pz-cap pz-cap--gap">Prazos e etapas</span><div class="pz-gantt"><div class="pz-g" style="--i:0;--x:0;--w:0.3"><span class="pz-gt"><i></i></span></div><div class="pz-g" style="--i:1;--x:0.2;--w:0.36"><span class="pz-gt"><i></i></span></div><div class="pz-g" style="--i:2;--x:0.48;--w:0.28"><span class="pz-gt"><i></i></span></div><div class="pz-g" style="--i:3;--x:0.68;--w:0.32"><span class="pz-gt"><i></i></span></div></div></div></div>
+                <div class="pz-panel"><div class="pz-ph"><span class="pz-ph-k"><b>04</b><span>Execução</span></span><span class="pz-pill pz-pill--flip"><span class="pz-pill-a">Em execução</span><span class="pz-pill-b">Entregue</span></span></div><ol class="pz-miles" style="--n1:3"><li style="--i:0;--w:0.5"><i class="pz-node"></i><span class="pz-ml">Marco 1</span><span class="pz-sk"><i></i></span></li><li style="--i:1;--w:0.62"><i class="pz-node"></i><span class="pz-ml">Marco 2</span><span class="pz-sk"><i></i></span></li><li style="--i:2;--w:0.44"><i class="pz-node"></i><span class="pz-ml">Marco 3</span><span class="pz-sk"><i></i></span></li><li style="--i:3;--w:0.56"><i class="pz-node"></i><span class="pz-ml">Entrega</span><span class="pz-sk"><i></i></span></li></ol></div>
             </div>
+            <div class="pz-foot"><span class="pz-rail"><i></i><i></i><i></i><i></i></span><span class="pz-count"><b data-pz-count>01</b> / 04</span></div>
           </div>
-
-          <!-- ===== VARIANT pv-b : Frase (statement flow) ===== -->
-          <div class="vblock" data-variant="pv-b">
-            <div class="vlabel"><span class="vlabel-tag">Opção B</span><span class="vlabel-name">Frase</span><span class="vlabel-hint">tipografia, sem caixas</span></div>
-            <div class="pv-b">
-              <p class="pvb-line"><span class="pvb-v">Recebemos</span> o requisito <span class="pvb-a">&rarr;</span> <span class="pvb-v">validamos</span> a viabilidade <span class="pvb-a">&rarr;</span> <span class="pvb-v">devolvemos</span> a proposta <span class="pvb-a">&rarr;</span> <span class="pvb-v">coordenamos</span> a execução até à entrega.</p>
-            </div>
-          </div>
-
-          <!-- ===== VARIANT pv-c : Linha (staggered timeline) ===== -->
-          <div class="vblock" data-variant="pv-c">
-            <div class="vlabel"><span class="vlabel-tag">Opção C</span><span class="vlabel-name">Linha</span><span class="vlabel-hint">marcos alternados</span></div>
-            <div class="pv-c">
-              <div class="pvc-track">
-                <div class="pvc-node"><div class="pvc-box"><span class="pvc-k">01</span><h4>Requisito</h4><p>Recebemos o pedido com especificações, quantidades, destino e prazo.</p></div><span class="pvc-dot"></span></div>
-                <div class="pvc-node"><div class="pvc-box"><span class="pvc-k">02</span><h4>Validação</h4><p>Confirmamos viabilidade, condições e documentação necessária antes de avançar.</p></div><span class="pvc-dot"></span></div>
-                <div class="pvc-node"><div class="pvc-box"><span class="pvc-k">03</span><h4>Proposta</h4><p>Devolvemos enquadramento, prazos e etapas de execução.</p></div><span class="pvc-dot"></span></div>
-                <div class="pvc-node"><div class="pvc-box"><span class="pvc-k">04</span><h4>Execução</h4><p>Coordenamos a operação por marcos até à entrega.</p></div><span class="pvc-dot"></span></div>
-              </div>
-            </div>
-          </div>
+        </div>
 
         </div>
-        <!-- ══════════════════ /COMO FUNCIONA VARIANTS ══════════════════ -->
-
-        <p class="pg2-prose pg2-reveal" style="margin-top:1.75rem;">Para projetos internacionais, veja como <a href="/importacao-e-exportacao.html">coordenamos a operação de ponta a ponta</a>.</p>
+      </div>
+      <div class="pg2-wrap">
+        <p class="pg2-prose pz-after pg2-reveal">Para projetos internacionais, veja como <a href="/importacao-e-exportacao.html">coordenamos a operação de ponta a ponta</a>.</p>
       </div>
     </section>
 
@@ -2745,7 +2717,7 @@
 
   </main>
 
-  <script src="script.js?v=50"></script>
+  <script src="script.js?v=51"></script>
   <!-- ── Hero Globe + Scroll Transition Engine ─────────────────── -->
   <script>
     (function () {

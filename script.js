@@ -417,6 +417,32 @@ document.addEventListener("DOMContentLoaded", () => {
     "Ver projetos": "View projects",
     "Mostramos apenas o que pode ser partilhado.": "We show only what can be shared.",
     "Como funciona": "How it works",
+    "Interlocutor ON4U": "Your ON4U contact",
+    "O mesmo em todas as etapas": "The same one at every stage",
+    "Recebido": "Received",
+    "Em validação": "Under review",
+    "Proposta enviada": "Proposal sent",
+    "Em execução": "In progress",
+    "Entregue": "Delivered",
+    "Especificações": "Specifications",
+    "Quantidades": "Quantities",
+    "Enquadramento": "Scope",
+    "Prazos e etapas": "Timeline and stages",
+    "Marco 1": "Milestone 1",
+    "Marco 2": "Milestone 2",
+    "Marco 3": "Milestone 3",
+    "Entrega": "Delivery",
+    "Projeto": "Project",
+    "Objetivo": "Goal",
+    "Peças": "Pieces",
+    "Local e data": "Venue and date",
+    "Proposta com etapas": "Proposal with stages",
+    "Em produção": "In production",
+    "Impressão": "Print",
+    "Evento": "Event",
+    "Em montagem": "Assembling",
+    "Pronto": "Ready",
+    "Entrega no local": "On-site delivery",
     "Do requisito à entrega, com um único interlocutor.": "From requirement to delivery, with a single point of contact.",
     "A ON4U trabalha por pedido, sem catálogo fixo: cada requisito é validado antes de avançar e acompanhado por uma só pessoa até à entrega.": "ON4U works on demand, with no fixed catalog: each requirement is validated before proceeding and handled by a single person through to delivery.",
     "Requisito": "Requirement",
@@ -681,6 +707,9 @@ document.addEventListener("DOMContentLoaded", () => {
     "Pedido": "Request",
     "Pedido de orçamento": "Quote request",
     "Pedido → confirmação → validação → proposta + próximos passos.": "Request → confirmation → validation → proposal + next steps.",
+    "confirmação": "confirmation",
+    "validação": "validation",
+    "proposta + próximos passos": "proposal + next steps",
     "Pedidos num ambiente dedicado": "Requests in a dedicated environment",
     "Pedir orçamento | ON4U": "Request a quote | ON4U",
     "Peça orçamento.": "Request a quote.",
@@ -1357,8 +1386,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // cards — no cursor spotlight, no tilt, no motion of any kind.
   // importacao's hairline panels glow as whole frames; their cells and the
   // process rows stay flat (no tilt, no per-cell spotlight)
-  var GLOW_SEL = '.dvc-tile, .pvc-box, .pg2-node, .pg2-card, .pg2-faq details, #final-cta .reveal-up, .pg2-cta .pg2-reveal, .im-route-cell, .im-route-wide, .im-show-card, .im-pipe, .im-flow, .im-scope-frame, .pr-flow-step';
-  var TILT_SEL = '.dvc-tile, .pvc-box, .pg2-node, .pg2-card, .pg2-pf, .pf-card';
+  var GLOW_SEL = '.dvc-tile, .pg2-node, .pg2-card, .pg2-faq details, #final-cta .reveal-up, .pg2-cta .pg2-reveal, .im-route-cell, .im-route-wide, .im-show-card, .im-pipe, .im-flow, .im-scope-frame';
+  var TILT_SEL = '.dvc-tile, .pg2-node, .pg2-card, .pg2-pf, .pf-card';
   var ZONE = 120;      // px of detection margin around each card
   var MAXTILT = 6;     // deg
   var MAXLIFT = 8;     // px
@@ -1868,66 +1897,102 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 /* ══════════════════════════════════════════════════════════════
-   Scope ledger (importacao #coordenamos). The hovered line drives the
-   stage: its icon, its ghost numeral and its label. Without a fine
-   pointer the line nearest the viewport centre leads instead, so the
-   stage still tells a story on a phone. Everything the stage shows is
-   already written in the line, so the stage is aria-hidden and nothing
-   is keyboard-only.
+   Scope ledger (importacao #coordenamos). Six areas, one active at a
+   time: its line opens its description, the stage shows its object and
+   the rail fills. Wide, tall viewports pin the section and the runway
+   picks the area, with a short rest at each end (a click on a line
+   jumps to it). Elsewhere the line nearest the reading position leads:
+   mid-viewport, or just under the sticky stage on narrow screens, and a
+   hovered line takes over until the next scroll. The stage repeats what
+   the lines say, so it is aria-hidden and nothing is pointer-only.
    ══════════════════════════════════════════════════════════════ */
 (function () {
   var root = document.querySelector("[data-scope]");
   if (!root) return;
+  var sec = root.closest(".sc-sec");
+  var run = root.closest(".im-scope-run");
+  var pin = root.closest(".im-scope-pin");
+  var list = root.querySelector(".im-scope-list");
   var rows = [].slice.call(root.querySelectorAll("[data-scope-item]"));
   var icos = [].slice.call(root.querySelectorAll("[data-scope-ico]"));
-  var ghost = root.querySelector("[data-scope-ghost]");
+  var segs = [].slice.call(root.querySelectorAll(".im-scope-rail i"));
   var label = root.querySelector("[data-scope-label]");
-  var current = null;
+  var stage = root.querySelector(".im-scope-stage");
+  var N = rows.length;
+  if (!N || !list) return;
+  // must match the CSS that pins .im-scope-pin
+  var pinned = window.matchMedia("(min-width: 900px) and (min-height: 700px)");
+  var narrow = window.matchMedia("(max-width: 820px)");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var REST_IN = 0.08, REST_OUT = 0.1;
+  var cur = -1, ticking = false;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  if (sec) sec.classList.add("is-live");
 
-  function pick(row) {
-    if (!row || row === current) return;
-    current = row;
+  // an open description always takes the height of the longest one, so
+  // the list keeps one height whichever line is open
+  function measure() {
+    var h = 0;
+    rows.forEach(function (r) { var d = r.querySelector("p"); if (d) h = Math.max(h, d.scrollHeight); });
+    list.style.setProperty("--sc-desc", h + "px");
+  }
+  function pick(k) {
+    if (k === cur || !rows[k]) return;
+    cur = k;
+    var row = rows[k];
     var id = row.getAttribute("data-scope-item");
     var num = row.querySelector(".im-scope-num").textContent;
     var title = row.getAttribute("data-short") || row.querySelector("h3").textContent;
-    rows.forEach(function (r) { r.classList.toggle("is-on", r === row); });
-    icos.forEach(function (i) { i.classList.toggle("is-on", i.getAttribute("data-scope-ico") === id); });
-    if (ghost) ghost.textContent = num;
+    rows.forEach(function (r, i) { r.classList.toggle("is-on", i === k); });
+    icos.forEach(function (ic) { ic.classList.toggle("is-on", ic.getAttribute("data-scope-ico") === id); });
     if (label) label.innerHTML = "<b>" + num + "</b> \u00b7 <span>" + title + "</span>";
   }
-
-  rows.forEach(function (row) {
-    row.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pick(row); });
-    row.addEventListener("click", function () { pick(row); });
-  });
-
-  // Scroll leads everywhere: the line nearest the middle of the viewport
-  // (where the object sits) is the active one, so the stage changes as you
-  // read, with no hover needed. Hovering a line still picks it; the next
-  // scroll takes over again.
-  {
-    var ticking = false;
-    var lead = function () {
-      ticking = false;
-      var mark = window.innerHeight * 0.5, best = null, bestD = Infinity;
-      rows.forEach(function (r) {
-        var b = r.getBoundingClientRect();
-        if (b.bottom < 0 || b.top > window.innerHeight) return;
-        var d = Math.abs(b.top + b.height / 2 - mark);
-        if (d < bestD) { bestD = d; best = r; }
-      });
-      pick(best);
-    };
-    var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(lead); } };
-    window.addEventListener("scroll", req, { passive: true });
-    window.addEventListener("resize", req, { passive: true });
-    lead();
+  function runway() {
+    return { len: run.clientHeight - pin.offsetHeight, stick: parseFloat(getComputedStyle(pin).top) || 0 };
   }
+  function paint() {
+    ticking = false;
+    if (pinned.matches && run && pin) {
+      var w = runway();
+      var raw = w.len > 1 ? (w.stick - run.getBoundingClientRect().top) / w.len : 1;
+      var x = clamp((raw - REST_IN) / (1 - REST_IN - REST_OUT)) * N;
+      segs.forEach(function (sg, i) { sg.style.setProperty("--s", clamp(x - i).toFixed(3)); });
+      pick(Math.min(N - 1, Math.floor(x)));
+      return;
+    }
+    var mark;
+    if (narrow.matches && stage) { var sb = stage.getBoundingClientRect().bottom; mark = sb + (window.innerHeight - sb) * 0.35; }
+    else mark = window.innerHeight * 0.5;
+    var best = 0, bestD = Infinity;
+    rows.forEach(function (r, i) {
+      var b = r.getBoundingClientRect();
+      var d = Math.abs(b.top + b.height / 2 - mark);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    segs.forEach(function (sg, i) { sg.style.setProperty("--s", i <= best ? "1" : "0"); });
+    pick(best);
+  }
+  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  function relayout() { measure(); ask(); }
 
-  // pointer tilt on the object
+  rows.forEach(function (row, i) {
+    row.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !pinned.matches) pick(i); });
+    row.addEventListener("click", function () {
+      if (!(pinned.matches && run && pin)) { pick(i); return; }
+      var w = runway();
+      var raw = REST_IN + ((i + 0.5) / N) * (1 - REST_IN - REST_OUT);
+      window.scrollTo({ top: Math.round(run.getBoundingClientRect().top + window.scrollY - w.stick + raw * w.len), behavior: reduced.matches ? "auto" : "smooth" });
+    });
+  });
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", relayout, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(list);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  relayout();
+
+  // pointer tilt on the object (fine pointers, motion allowed)
   var obj = root.querySelector("[data-scope-tilt]");
-  if (obj && !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  if (obj && !reduced.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     var rx = 0, ry = 0, tx = 0, ty = 0, raf = 0;
     var tick = function () {
       rx += (tx - rx) * 0.12; ry += (ty - ry) * 0.12;
@@ -2480,4 +2545,198 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", ask, { passive: true });
   if (pinned.addEventListener) pinned.addEventListener("change", ask);
   paint();
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   Process window (.pz, homepage #como-funciona and Produção
+   #como-trabalhamos). One progress value p (0 to 1) drives it: step k
+   is current while p*N is in [k, k+1), and q = p*N - k is how far its
+   screen has played (fields, checks, bars, milestones scrub with q in
+   CSS). Wide, tall viewports pin the section: p is the share of the
+   pinned travel, with a short rest at each end so the stage arrives
+   still and leaves complete. Elsewhere p follows a reading line (below
+   the sticky window on narrow screens, mid-viewport otherwise) through
+   the step list. The step change itself is a timed cross-fade in CSS.
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  var roots = [].slice.call(document.querySelectorAll("[data-pz]"));
+  if (!roots.length) return;
+  // must match the CSS that pins .pz-pin
+  var pinned = window.matchMedia("(min-width: 900px) and (min-height: 700px)");
+  var narrow = window.matchMedia("(max-width: 899px)");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var REST_IN = 0.08, REST_OUT = 0.1;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  roots.forEach(function (root) {
+    var sec = root.closest(".pz-sec");
+    var run = root.closest(".pz-run");
+    var pin = root.closest(".pz-pin");
+    var list = root.querySelector(".pz-steps");
+    var win = root.querySelector(".pz-win");
+    var steps = [].slice.call(root.querySelectorAll(".pz-step"));
+    var panels = [].slice.call(root.querySelectorAll(".pz-panel"));
+    var segs = [].slice.call(root.querySelectorAll(".pz-rail i"));
+    var count = root.querySelector("[data-pz-count]");
+    var who = root.querySelector(".pz-who");
+    var N = steps.length;
+    if (!N || panels.length !== N || !list || !win) return;
+    var cur = -1, ticking = false, centres = [];
+    root.classList.add("is-live");
+    if (sec) sec.classList.add("is-live");
+
+    // share of the pinned travel: 0 the moment the stage sticks, 1 as it releases
+    function travel() {
+      return { stick: parseFloat(getComputedStyle(pin).top) || 0, len: run.clientHeight - pin.offsetHeight };
+    }
+    function measure() {
+      var lr = list.getBoundingClientRect();
+      centres = steps.map(function (s) {
+        var n = s.querySelector(".pz-n").getBoundingClientRect();
+        return n.top + n.height / 2 - lr.top;
+      });
+      list.style.setProperty("--rail-top", centres[0].toFixed(1) + "px");
+      list.style.setProperty("--rail-h", Math.max(0, centres[N - 1] - centres[0]).toFixed(1) + "px");
+    }
+    function progress() {
+      if (pinned.matches && run && pin) {
+        var t = travel();
+        var raw = t.len > 1 ? (t.stick - run.getBoundingClientRect().top) / t.len : 1;
+        return clamp((raw - REST_IN) / (1 - REST_IN - REST_OUT));
+      }
+      // each step owns the stretch from its top to the next step's top
+      var vh = window.innerHeight, ref;
+      var tops = steps.map(function (s) { return s.getBoundingClientRect().top; });
+      var zone = N > 1 ? tops[1] - tops[0] : steps[0].offsetHeight;
+      var end = tops[N - 1] + zone;
+      if (narrow.matches) {
+        // the step is current from the moment it enters below the window until
+        // it reaches the window, so its text is always readable while it plays
+        ref = Math.min(vh - 24, win.getBoundingClientRect().bottom + 12 + zone);
+      } else {
+        ref = vh * 0.5;
+        end = steps[N - 1].getBoundingClientRect().bottom;
+      }
+      for (var i = 0; i < N; i++) {
+        var next = i < N - 1 ? tops[i + 1] : end;
+        if (ref < next || i === N - 1) return clamp((i + clamp((ref - tops[i]) / Math.max(1, next - tops[i]))) / N);
+      }
+      return 0;
+    }
+    function paint() {
+      ticking = false;
+      var x = progress() * N;
+      var k = Math.min(N - 1, Math.floor(x));
+      var q = clamp(x - k);
+      var front = k < N - 1 ? centres[k] + (centres[k + 1] - centres[k]) * q : centres[N - 1];
+      list.style.setProperty("--lit-h", Math.max(0, front - centres[0]).toFixed(1) + "px");
+      steps.forEach(function (s, i) {
+        s.classList.toggle("is-on", i <= k);
+        s.classList.toggle("is-cur", i === k);
+      });
+      panels.forEach(function (pn, i) {
+        pn.style.setProperty("--q", clamp(x - i).toFixed(3));
+        pn.classList.toggle("is-cur", i === k);
+        pn.classList.toggle("is-past", i < k);
+      });
+      segs.forEach(function (sg, i) { sg.style.setProperty("--s", clamp(x - i).toFixed(3)); });
+      if (k !== cur) {
+        // the same contact answers for the new step too: a short ring on the chip
+        if (cur !== -1 && who && !reduced.matches) { who.classList.remove("is-ping"); void who.offsetWidth; who.classList.add("is-ping"); }
+        cur = k;
+        if (count) count.textContent = (k < 9 ? "0" : "") + (k + 1);
+      }
+    }
+    function ask() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+    function relayout() { measure(); ask(); }
+
+    // a step click jumps to the point where its screen has finished playing
+    steps.forEach(function (s, i) {
+      s.addEventListener("click", function () {
+        if (!pinned.matches || !run || !pin) return;
+        var t = travel();
+        var raw = REST_IN + ((i + 0.86) / N) * (1 - REST_IN - REST_OUT);
+        var y = run.getBoundingClientRect().top + window.scrollY - t.stick + raw * t.len;
+        window.scrollTo({ top: Math.round(y), behavior: reduced.matches ? "auto" : "smooth" });
+      });
+    });
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", relayout, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(list);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    relayout();
+  });
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   Centro operacional gate (importacao #hub). The line starts at the
+   first check and runs to the panel's right edge (or down through the
+   checks when they stack). Its front is tied to the panel's position in
+   the viewport; each check closes as the front crosses it, and the words
+   of the request sentence light when their step is reached: the request
+   at once, "confirmação" and "validação" with the second and third
+   checks, the proposal at the end.
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  var root = document.querySelector("[data-gate]");
+  if (!root) return;
+  var line = root.querySelector(".im-gate-line");
+  var stages = [].slice.call(root.querySelectorAll(".im-pipe-stage"));
+  var cks = stages.map(function (s) { return s.querySelector(".im-gate-ck"); });
+  var words = [].slice.call(document.querySelectorAll("[data-gate-at]"));
+  var stacked = window.matchMedia("(max-width: 820px)");
+  if (!line || !cks.length || cks.some(function (c) { return !c; })) return;
+  var geo = null, ticking = false;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  root.classList.add("is-live");
+
+  function measure() {
+    var r = root.getBoundingClientRect();
+    var c = cks.map(function (k) {
+      var b = k.getBoundingClientRect();
+      return { x: b.left + b.width / 2 - r.left, y: b.top + b.height / 2 - r.top, R: b.width / 2 };
+    });
+    var alongY = stacked.matches;
+    root.classList.toggle("is-y", alongY);
+    if (alongY) {
+      geo = { y: true, from: c[0].y, to: c[c.length - 1].y, c: c };
+      line.style.cssText = "left:" + (c[0].x - 1).toFixed(1) + "px;top:" + c[0].y.toFixed(1) + "px;width:2px;height:" + (geo.to - geo.from).toFixed(1) + "px";
+    } else {
+      var right = r.width - (parseFloat(getComputedStyle(root).paddingRight) || 0);
+      geo = { y: false, from: c[0].x, to: right, c: c };
+      line.style.cssText = "top:" + (c[0].y - 1).toFixed(1) + "px;left:" + c[0].x.toFixed(1) + "px;height:2px;width:" + (right - c[0].x).toFixed(1) + "px";
+    }
+  }
+  function paint() {
+    ticking = false;
+    if (!geo) measure();
+    var r = root.getBoundingClientRect(), vh = window.innerHeight;
+    var R = geo.c[0].R, front, p;
+    if (geo.y) {
+      front = vh * 0.62 - r.top; // a reading line at 62% of the viewport
+      p = clamp((front - geo.from + R) / Math.max(1, geo.to - geo.from + 2 * R));
+    } else {
+      p = clamp((vh * 0.86 - r.top) / (vh * 0.48));
+      front = geo.from - R + p * (geo.to - geo.from + R);
+    }
+    line.style.setProperty("--lit", Math.max(0, Math.min(geo.to - geo.from, front - geo.from)).toFixed(1) + "px");
+    var closed = stages.map(function (s, i) {
+      var c = geo.c[i], at = geo.y ? c.y : c.x;
+      var l = clamp((front - (at - c.R)) / (2 * c.R));
+      s.style.setProperty("--l", l.toFixed(3));
+      return l >= 0.98;
+    });
+    words.forEach(function (w) {
+      var at = w.getAttribute("data-gate-at");
+      var on = at === "start" ? p > 0.01 : at === "end" ? p >= 0.98 : !!closed[+at];
+      w.classList.toggle("is-lit", on);
+    });
+  }
+  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  function relayout() { measure(); ask(); }
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", relayout, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(root);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  relayout();
 })();

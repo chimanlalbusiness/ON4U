@@ -57,7 +57,7 @@
     setTimeout(finish, MAX);
   })();
   </script>
-  <link rel="stylesheet" href="style.css?v=50" />
+  <link rel="stylesheet" href="style.css?v=51" />
   <link rel="stylesheet" href="components/world-map.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>/* Apply saved theme instantly to prevent flash */
@@ -464,6 +464,9 @@
     </section>
 
     <!-- CENTRO OPERACIONAL -->
+    <!-- CENTRO OPERACIONAL: uma linha atravessa os três controlos com o scroll;
+         cada controlo fecha-se quando a linha o alcança e a frase por baixo
+         acende-se até à proposta. -->
     <section class="pg2-section pg2-section--1" id="hub">
       <div class="pg2-wrap">
         <div class="pg2-shead pg2-reveal">
@@ -471,30 +474,31 @@
           <h2 class="pg2-h2">Um ponto de controlo para validar, coordenar e executar.</h2>
         </div>
         <p class="pg2-lede pg2-measure pg2-reveal">Antes de qualquer compromisso, confirmamos viabilidade, condições e documentação. É o filtro que evita surpresas na alfândega, no prazo ou na qualidade.</p>
-        <div class="im-pipe pg2-reveal">
+        <div class="im-pipe im-gate pg2-reveal" data-gate>
+          <span class="im-gate-line" aria-hidden="true"></span>
           <div class="im-pipe-stage">
-            <span class="im-pipe-check" aria-hidden="true">&check;</span>
+            <span class="im-gate-ck" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle class="im-gate-base" cx="24" cy="24" r="21"/><circle class="im-gate-ring" cx="24" cy="24" r="21"/><path class="im-gate-tick" d="M15 24.6l6.2 6.2L33.4 18.2"/></svg></span>
             <div>
               <h3>Viabilidade</h3>
               <p>Prazo, quantidades e origem confirmados antes de qualquer compromisso.</p>
             </div>
           </div>
           <div class="im-pipe-stage">
-            <span class="im-pipe-check" aria-hidden="true">&check;</span>
+            <span class="im-gate-ck" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle class="im-gate-base" cx="24" cy="24" r="21"/><circle class="im-gate-ring" cx="24" cy="24" r="21"/><path class="im-gate-tick" d="M15 24.6l6.2 6.2L33.4 18.2"/></svg></span>
             <div>
               <h3>Condições</h3>
               <p>Custo total e modo de transporte fechados antes de avançar.</p>
             </div>
           </div>
           <div class="im-pipe-stage">
-            <span class="im-pipe-check" aria-hidden="true">&check;</span>
+            <span class="im-gate-ck" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle class="im-gate-base" cx="24" cy="24" r="21"/><circle class="im-gate-ring" cx="24" cy="24" r="21"/><path class="im-gate-tick" d="M15 24.6l6.2 6.2L33.4 18.2"/></svg></span>
             <div>
               <h3>Documentação</h3>
               <p>Requisitos de licenciamento e desembaraço verificados antes do embarque.</p>
             </div>
           </div>
         </div>
-        <p class="pg2-form-note pg2-reveal" style="margin-top:1.5rem;">Pedido &rarr; confirmação &rarr; validação &rarr; proposta + próximos passos.</p>
+        <p class="pg2-form-note im-gate-flow pg2-reveal"><span data-gate-at="start">Pedido</span> &rarr; <span data-gate-at="1">confirmação</span> &rarr; <span data-gate-at="2">validação</span> &rarr; <span data-gate-at="end">proposta + próximos passos</span>.</p>
       </div>
     </section>
 
@@ -618,8 +622,12 @@
     </section>
 
     <!-- O QUE COORDENAMOS — bloco factual -->
-    <section class="pg2-section pg2-section--1" id="coordenamos">
-      <div class="pg2-wrap">
+    <!-- O QUE COORDENAMOS: em ecrãs largos a secção fica parada enquanto o scroll
+         percorre as seis áreas; a linha atual abre a descrição e o palco mostra o
+         objeto dela. Em ecrãs estreitos o palco fica no topo e a lista passa. -->
+    <section class="pg2-section pg2-section--1 sc-sec" id="coordenamos">
+      <div class="im-scope-run">
+      <div class="pg2-wrap im-scope-pin">
         <div class="pg2-shead pg2-reveal">
           <p class="pg2-eyebrow">O que coordenamos</p>
           <h2 class="pg2-h2">O que tratamos num pedido internacional.</h2>
@@ -638,19 +646,17 @@
             </defs>
           </svg>
           <ol class="im-scope-list">
-            <li class="im-scope-row is-on" data-scope-item="importacao"><span class="im-scope-num">01</span><div><h3>Importação</h3><p>Entrada de mercadoria de fornecedores internacionais para Portugal e outros destinos.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
-            <li class="im-scope-row" data-scope-item="exportacao"><span class="im-scope-num">02</span><div><h3>Exportação</h3><p>Colocação de mercadoria em mercados internacionais, de origem portuguesa ou estrangeira.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
-            <li class="im-scope-row" data-scope-item="sourcing"><span class="im-scope-num">03</span><div><h3>Sourcing</h3><p>Identificação e validação de fornecedores, com origem na China e na Índia, entre outros.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
-            <li class="im-scope-row" data-scope-item="consolidacao"><span class="im-scope-num">04</span><div><h3>Consolidação</h3><p>Agregação de encomendas para otimizar transporte e custo.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
-            <li class="im-scope-row" data-scope-item="aduana" data-short="Documentação e alfândegas"><span class="im-scope-num">05</span><div><h3>Documentação e processos alfandegários</h3><p>Preparação e acompanhamento da documentação necessária ao desembaraço.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
-            <li class="im-scope-row" data-scope-item="distribuicao"><span class="im-scope-num">06</span><div><h3>Distribuição</h3><p>Entrega no destino final, dentro ou fora de Portugal.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
+            <li class="im-scope-row is-on" data-scope-item="importacao"><span class="im-scope-num" aria-hidden="true">01</span><div><h3>Importação</h3><p>Entrada de mercadoria de fornecedores internacionais para Portugal e outros destinos.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
+            <li class="im-scope-row" data-scope-item="exportacao"><span class="im-scope-num" aria-hidden="true">02</span><div><h3>Exportação</h3><p>Colocação de mercadoria em mercados internacionais, de origem portuguesa ou estrangeira.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
+            <li class="im-scope-row" data-scope-item="sourcing"><span class="im-scope-num" aria-hidden="true">03</span><div><h3>Sourcing</h3><p>Identificação e validação de fornecedores, com origem na China e na Índia, entre outros.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
+            <li class="im-scope-row" data-scope-item="consolidacao"><span class="im-scope-num" aria-hidden="true">04</span><div><h3>Consolidação</h3><p>Agregação de encomendas para otimizar transporte e custo.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
+            <li class="im-scope-row" data-scope-item="aduana" data-short="Documentação e alfândegas"><span class="im-scope-num" aria-hidden="true">05</span><div><h3>Documentação e processos alfandegários</h3><p>Preparação e acompanhamento da documentação necessária ao desembaraço.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
+            <li class="im-scope-row" data-scope-item="distribuicao"><span class="im-scope-num" aria-hidden="true">06</span><div><h3>Distribuição</h3><p>Entrega no destino final, dentro ou fora de Portugal.</p></div><span class="im-scope-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></li>
           </ol>
           <div class="im-scope-stage" aria-hidden="true">
             <div class="im-scope-frame">
               <div class="im-scope-obj" data-scope-tilt>
                 <div class="im-scope-glow"></div>
-                <div class="im-scope-ring"></div>
-                <span class="im-scope-ghost" data-scope-ghost>01</span>
                 <div class="im-scope-floor"></div>
                 <div class="im-scope-ico is-on" data-scope-ico="importacao"><div class="im-scope-3d"><svg class="im-scope-layer im-scope-layer--top" style="--i:0" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:1" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:2" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:3" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:4" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:5" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:6" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:7" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:8" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:9" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:10" aria-hidden="true"><use href="#imScope-importacao"/></svg><svg class="im-scope-layer" style="--i:11" aria-hidden="true"><use href="#imScope-importacao"/></svg></div></div>
                 <div class="im-scope-ico" data-scope-ico="exportacao"><div class="im-scope-3d"><svg class="im-scope-layer im-scope-layer--top" style="--i:0" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:1" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:2" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:3" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:4" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:5" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:6" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:7" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:8" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:9" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:10" aria-hidden="true"><use href="#imScope-exportacao"/></svg><svg class="im-scope-layer" style="--i:11" aria-hidden="true"><use href="#imScope-exportacao"/></svg></div></div>
@@ -659,13 +665,16 @@
                 <div class="im-scope-ico" data-scope-ico="aduana"><div class="im-scope-3d"><svg class="im-scope-layer im-scope-layer--top" style="--i:0" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:1" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:2" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:3" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:4" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:5" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:6" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:7" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:8" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:9" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:10" aria-hidden="true"><use href="#imScope-aduana"/></svg><svg class="im-scope-layer" style="--i:11" aria-hidden="true"><use href="#imScope-aduana"/></svg></div></div>
                 <div class="im-scope-ico" data-scope-ico="distribuicao"><div class="im-scope-3d"><svg class="im-scope-layer im-scope-layer--top" style="--i:0" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:1" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:2" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:3" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:4" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:5" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:6" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:7" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:8" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:9" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:10" aria-hidden="true"><use href="#imScope-distribuicao"/></svg><svg class="im-scope-layer" style="--i:11" aria-hidden="true"><use href="#imScope-distribuicao"/></svg></div></div>
                 <div class="im-scope-foot">
-                  <span class="im-scope-pill"><i></i>ON4U por pedido</span>
                   <span class="im-scope-label" data-scope-label><b>01</b> &middot; <span>Importação</span></span>
+                  <span class="im-scope-rail"><i></i><i></i><i></i><i></i><i></i><i></i></span>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+      </div>
+      <div class="pg2-wrap sc-after">
         <p class="pg2-prose pg2-reveal" style="margin-top:1.75rem;">O modo de transporte, aéreo, marítimo ou rodoviário, é decidido na fase de validação, em função de prazo, volume e custo do pedido.</p>
         <p class="pg2-prose pg2-reveal" style="margin-top:1.75rem;">Para produtos de saúde de fonte certificada, veja <a href="/health-care.html">produtos de saúde por pedido</a>.</p>
       </div>
@@ -1192,7 +1201,7 @@
   </footer>
 
   <script src="components/world-map.js"></script>
-  <script src="script.js?v=50"></script>
+  <script src="script.js?v=51"></script>
   <script>
     (function () {
       var toggle = document.getElementById('theme-toggle');
