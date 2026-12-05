@@ -990,6 +990,7 @@
 603052
 603053
 603054
+603055
 603056
 603057
 603058
@@ -1812,6 +1813,7 @@ ak-330124-020-s
 ak-330124-030-s
 ak-330124-050-s
 ak-330300-030-s
+ak-330400-002-s
 ak-330403-002-s
 ak-330502-000-s
 ak-330505-000-s
@@ -2472,6 +2474,7 @@ b282h00
 b282x00
 b4gb2k01
 b4gpt2k03sp
+b4gpt4k06sp
 b742897-0200
 b809108-2200
 b809281-2100
@@ -3580,6 +3583,7 @@ dellcp7625
 dellcp7625s
 dellctkrg
 dellj5f96
+dellkb700-gy-r-po
 dellkb740-gy-r-p
 dellkb813-bk
 dellkc5fc
@@ -4139,6 +4143,7 @@ ds-30201-5
 ds-30203-2
 ds-30221-1
 ds-33002-1
+ds-33170
 ds-33171
 ds-33172
 ds-33203-2
@@ -5455,6 +5460,7 @@ ew9918
 ewec1034
 ewec1035
 ewec1036
+expaudiocable20m
 expfone700
 exs630spf1pro
 ezfs-10-1-20-b
@@ -8166,6 +8172,7 @@ samhg65au800eexe
 samlh015ieaclse
 samlh025ieaclsen
 samlh24kmc3bgcxe
+samlh55omndsgbxen
 samlh55omnesgbxe
 samls24d400gauxe
 samls27d800uauxe
@@ -8178,6 +8185,7 @@ samls49cg954euxen
 samls49dg934suxe
 samls49dg954suxe
 sammg23a7013cte
+sammg23k3515ase
 sammi-kxkmswwc22
 sammi-oskcd11wwt
 samms23k3515ake
