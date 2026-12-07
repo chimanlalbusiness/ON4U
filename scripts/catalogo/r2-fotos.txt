@@ -566,6 +566,7 @@
 27e1n1800a00
 27e1n1800ae00
 27e1n1900ae00
+27e1n5600he00
 27e2n111000
 27m1c5200w00
 27m1c5500vl00
@@ -2320,6 +2321,7 @@ appmqdp3poa
 appmqtp3zma
 appmqtr3zma
 appmuqw3zma
+appmuwa3zma
 appmw2l3zma
 appmw493zma
 appmw6a3zma
@@ -4349,6 +4351,7 @@ e441575
 e460x31e
 e462u31e
 e796382
+eap110-outdoor
 eap115
 eap211-bridgekit
 eap215-bridgekit
@@ -5787,6 +5790,7 @@ haloh80x_2-pack
 haloh80x_3-pack
 hat3300-4t
 hat3300-6t
+hat5300-12t
 haze
 hcbl400wt
 hd931820
@@ -7392,6 +7396,7 @@ m32-2
 m4502b34
 m4502r34
 m4702b12
+m7010
 m7350
 ma-245gu
 ma-inj-4-eu
@@ -8174,6 +8179,7 @@ samlh025ieaclsen
 samlh24kmc3bgcxe
 samlh55omndsgbxen
 samlh55omnesgbxe
+samlh55qmbtbgcxen
 samls24d400gauxe
 samls27d800uauxe
 samls27dg602suxe
@@ -8280,6 +8286,7 @@ sedc3000me7t6
 sedc600m1920g
 sedc600m3840g
 sedc600m7680g
+sedc600m960g
 sedc600me1920g
 sedc600me3840g
 sedc600me480g
@@ -8636,6 +8643,7 @@ tam3205m212
 tapmstbaselnv3
 tapoa200
 tapoc216
+tapoc320ws
 tapoh100
 tapoh500
 tapol510e_2pack
@@ -9398,6 +9406,7 @@ vigic350_2_8mm
 vigic350_4mm
 vigic420i_2_8mm
 vigic420i_4mm
+vigic430_2_8mm
 vigic430i_4mm
 vigic440-w_4mm
 vigic440_2_8mm
