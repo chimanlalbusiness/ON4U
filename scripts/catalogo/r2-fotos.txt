@@ -63,6 +63,7 @@
 011128
 013137
 013r00688
+013r00691
 0412s511-ar9
 05095bk11045
 05095gs06407
@@ -899,6 +900,7 @@
 55pus781012
 55pus801012
 55pus851012
+55wh80f
 5627701
 56f0z00
 56f0z0e
@@ -1114,6 +1116,7 @@
 606149
 606150
 606151
+606201
 606203
 606204
 606205
@@ -2614,14 +2617,18 @@ brodcpl2627dwxlr
 brodcpl2660dwre1
 brodcpt580dwre1
 brodk-n55224
+brodk11201
 brodk11204
 brodk11208
+brodk11209
 brodk11219
 brodk11240
 brodk22205
 brodk22210
 brodk22211
 brodk22223
+brodk22225
+brodk22251
 brodk44205
 brodk44605
 brodkbu99
@@ -3546,6 +3553,7 @@ dell345-bdrk
 dell345-bgsj
 dell384-bbsd
 dell384-bdlj
+dell400-ajpd
 dell400-ajrf
 dell400-ajrx
 dell400-bgec
@@ -3617,6 +3625,7 @@ dellu2424h
 dellu2424he
 dellu2725qe
 dellu3225qe
+dellu4323qe
 dellvdhpy
 dellwb7022-demea
 dellwd25
@@ -6911,6 +6920,7 @@ kis602
 kp-501e-01
 kvm-0223
 kvm-0260
+kvm-0421
 kvm-0831
 kvm-1631
 kvm-8901us
@@ -7279,6 +7289,7 @@ lh50qbcebgcxen
 lh50qhcebgcxen
 lh50qmcepgcxen
 lh55ohaosgbxen
+lh55ombebgbxen
 lh55qbcebgcxen
 lh55qhcebgcxen
 lh55qmcebgcxen
@@ -8804,6 +8815,7 @@ tl-fc111a-20
 tl-mr100
 tl-mr3020
 tl-mr6500v
+tl-pa4010kit
 tl-pa4010pkit
 tl-pa411kit
 tl-pa7017kit
@@ -9786,6 +9798,7 @@ wifici30cgy
 wifico11cwt
 wifids21wt
 wififd10wt
+wifihtpl20fwt
 wifilac35wt
 wifild10rgbw
 wifild20rgbw
