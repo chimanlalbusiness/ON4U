@@ -1410,6 +1410,7 @@
 75pus760812
 75pus781012
 75pus831912
+75we3fe
 76013
 761302
 761312
@@ -2613,8 +2614,10 @@ brobtd180m
 brobtd180y
 brobwp1d300110
 brobws1d300110
+brodcpl2627dwere
 brodcpl2627dwxlr
 brodcpl2660dwre1
+brodcpl5510dwre1
 brodcpt580dwre1
 brodk-n55224
 brodk11201
@@ -2643,8 +2646,11 @@ brodr2510
 brodr3600
 brods640tj1
 brofax-2845
+brohll2400dwere1
+brohll2445dwre1
 brohll2865dwre1
 brohll3240cdwre1
+brohll5210dnre1
 brohll5210dwre1
 brohll6210dwre1
 brohll6410dnre1
@@ -3190,6 +3196,7 @@ can6509b001
 can6510b001
 can6511b001
 can6875c009aa
+can6880c006
 can6882c006
 can6897c003
 can7055c003aa
@@ -3593,6 +3600,7 @@ dellcp7625
 dellcp7625s
 dellctkrg
 dellj5f96
+dellkb522-bk-por
 dellkb700-gy-r-po
 dellkb740-gy-r-p
 dellkb813-bk
@@ -3631,6 +3639,7 @@ dellwb7022-demea
 dellwd25
 dellwh3024-dww
 dellwh5024-dww
+dellwl3024-dww
 dellx2vv5
 delly8gmg
 dem-211
@@ -4920,6 +4929,7 @@ epsc13t664440
 epsc13t671100
 epsc13t671300
 epsc13t671400
+epsc13t671600
 epsc13t75414n
 epsc13t75424n
 epsc13t75434n
@@ -5049,6 +5059,7 @@ epsc33s021501
 epsc33s021601
 epsc33s045389
 epsc33s045390
+epsc33s045418
 epsc33s045419
 epsc33s045531
 epsc33s045532
@@ -5897,6 +5908,7 @@ hp3yl77ae
 hp3yl78ae
 hp3yl79ae
 hp3yl80ae
+hp3yl81ae
 hp3yl82ae
 hp3yl83ae
 hp3yl84ae
@@ -6115,6 +6127,7 @@ hpcf068a
 hpcf210a
 hpcf210x
 hpcf211a
+hpcf212a
 hpcf213a
 hpcf214a
 hpcf214x
@@ -6222,6 +6235,7 @@ hpch561ee
 hpch562ee
 hpch563ee
 hpch564ee
+hpcn045ae
 hpcn050ae
 hpcn051ae
 hpcn052ae
@@ -6470,9 +6484,16 @@ hpw2012a
 hpw2013a
 hpw2030a
 hpw2030x
+hpw2031a
 hpw2031x
+hpw2032a
 hpw2032x
+hpw2033a
 hpw2033x
+hpw2070a
+hpw2071a
+hpw2072a
+hpw2073a
 hpw2120a
 hpw2121a
 hpw2122a
@@ -7018,6 +7039,7 @@ lex35s8502
 lex38s0310
 lex38s0830
 lex38s0910
+lex38s0960
 lex38s0970
 lex38s3110
 lex40c2100
@@ -7640,6 +7662,7 @@ napo262-black
 napo272-black
 napo274
 napo276
+napo281-black
 napo293
 napo295
 napo340w
@@ -7672,6 +7695,7 @@ napoe11-2480
 napoe43-4080
 napoergo100
 napoergo110
+napoergo400
 napoergo450
 napoergo500
 napofm1800b-m
@@ -7704,7 +7728,9 @@ napost11-1530
 naposw1100
 naposw1120
 napot11-1280
+napot11-2080
 napovw1000
+napovw1007
 napovw1008
 napovw131
 napovw171
@@ -8607,6 +8633,7 @@ srxcool12keu
 srxfan3u
 ssm600sil0neu1
 st11-1800
+st11-2080
 sta720bss2eeu1
 sta735bss4eeu1
 sta735btr4eeu1
