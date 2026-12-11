@@ -332,6 +332,7 @@
 209745-201
 20n0w00
 21429384
+21429399
 21429423
 21429456
 21429460
@@ -1592,6 +1593,7 @@
 97946256l
 981-001407
 986-000020
+98bdl3650q00
 98bdl4550d00
 993-001142
 9e1000i
@@ -2606,6 +2608,7 @@ broads1600w
 broads1800wun1
 broads4100re1
 broads4300nre1
+broads4700wre1
 broba7000
 brobae001
 brobtd180bk
@@ -2617,8 +2620,10 @@ brobws1d300110
 brodcpl2627dwere
 brodcpl2627dwxlr
 brodcpl2660dwre1
+brodcpl3560cdwre1
 brodcpl5510dwre1
 brodcpt580dwre1
+brodcpt780dwre1
 brodk-n55224
 brodk11201
 brodk11204
@@ -2654,6 +2659,7 @@ brohll5210dnre1
 brohll5210dwre1
 brohll6210dwre1
 brohll6410dnre1
+brohll8240cdwre1
 brohll9310cdwre1
 brohll9430cdnre1
 brohse211e
@@ -2781,6 +2787,7 @@ brorj4040z1
 brorj4230bz1
 brorj4250wbz1
 brosb7100
+brosf4000
 brotc4
 brotd-2120n
 brotd2020axx1
@@ -3887,6 +3894,7 @@ dn-10-09u
 dn-10-org-1-2u-b
 dn-10-tray-1
 dn-10110
+dn-10132
 dn-10org-12u
 dn-13006-1
 dn-19-07-u-ec
@@ -4513,6 +4521,7 @@ ec1456
 ec1457
 ec1458
 ec1500
+ec1501
 ec1510
 ec1511
 ec1512
@@ -6308,6 +6317,7 @@ hpjl684b
 hpjl685a
 hpjl686b
 hpjl805a
+hpjl807a
 hpjl808a
 hpjl809a
 hpjl810a
@@ -7318,6 +7328,7 @@ lh55qmcebgcxen
 lh55vhcebgbxen
 lh55vmcebgbxen
 lh55vmcrbgbxen
+lh65qbcebgcxen
 lh65qhcebgcxen
 lh65qmcebgcxen
 lh65wafwlgcxen
@@ -7331,6 +7342,7 @@ lh85qmcebgcxen
 lh86wafwlgcxen
 lh98bedhlguxen
 lh98qhcebgcxen
+lh98qmcebgcxen
 li4278-trbu0100z
 lmp-h201
 lmp-h202
@@ -7728,6 +7740,7 @@ napost11-1530
 naposw1100
 naposw1120
 napot11-1280
+napot11-1530
 napot11-2080
 napovw1000
 napovw1007
